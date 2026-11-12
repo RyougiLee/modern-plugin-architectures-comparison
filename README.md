@@ -3,6 +3,8 @@
 This repository is the **public research artefact** associated with the Bachelor of Engineering thesis:
 
 > **Evaluating Spatio-Temporal Composability in Modern Plugin Architectures: A Comparative Study of Cordis and NestJS**
+>
+> Published thesis (Theseus, Metropolia University of Applied Sciences, 2026): <https://urn.fi/URN:NBN:fi:amk-2026102128143>
 
 The thesis compares two plugin-style lifecycle approaches under the same deterministic workload:
 
@@ -495,3 +497,5 @@ The public repository preserves the artefacts needed to inspect this chain even 
 **Zongru Li**  
 Bachelor of Engineering, Information Technology  
 Metropolia University of Applied Sciences
+
+Thesis: Li, Z. (2026) *Evaluating Spatio-Temporal Composability in Modern Plugin Architectures: A Comparative Study of Cordis and NestJS*. Bachelor's thesis, Metropolia University of Applied Sciences. Available at: <https://urn.fi/URN:NBN:fi:amk-2026102128143>
