@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 import subprocess
@@ -32,7 +33,7 @@ from validate_final import (
 )
 
 
-ANALYSIS_VERSION = "1.1.0"
+ANALYSIS_VERSION = "1.1.1"
 BENCHMARK_TAG = "thesis-benchmark-final-v1"
 JITTER_SEED = 20260920
 FIGURES_ROOT = REPOSITORY_ROOT / "02_data" / "figures"
@@ -51,12 +52,21 @@ MEMORY_METRICS = {
     "external_delta": "external_delta_bytes",
     "array_buffers_delta": "array_buffers_delta_bytes",
 }
-RQ3_GUARDED_PATHS = [
-    "01_testbed/nestjs-app/nestjs-adapter.ts",
-    "01_testbed/cordis-app/cordis-adapter.ts",
-    "01_testbed/rq3/count.ts",
-    "01_testbed/spec/rq3_counting_rule.md",
-]
+# SHA-256 of the guarded files at the benchmark commit (LF line endings).
+RQ3_GUARDED_SHA256 = {
+    "01_testbed/nestjs-app/nestjs-adapter.ts": (
+        "efe50a92412790d3ec777c037cef24e04b272e69dad995edca19cbd7f30e8fdd"
+    ),
+    "01_testbed/cordis-app/cordis-adapter.ts": (
+        "e5096e92b6ea7d10e4d5574aebf279a3db172f64b0b4044c835fdbb44acb4307"
+    ),
+    "01_testbed/rq3/count.ts": (
+        "b28109530e6b76e84eac7ed07cc5587fd5574a33d2bcf5942d1c66508c4a96ef"
+    ),
+    "01_testbed/spec/rq3_counting_rule.md": (
+        "ae7890a313292e8af06047f97a0884f8eed41391b8e57fd3c1434cd2c742becd"
+    ),
+}
 EXPECTED_RQ3_METRICS = {
     "nestjs": {
         "pluginLifecycleSloc": 26,
@@ -428,42 +438,32 @@ def create_rq1_figure(deltas: pd.DataFrame) -> list[Path]:
 
 
 def verify_rq3_frozen_sources() -> dict[str, Any]:
-    command = [
-        "git",
-        "diff",
-        "--exit-code",
-        "--no-ext-diff",
-        EXPECTED_GIT_COMMIT,
-        "--",
-        *RQ3_GUARDED_PATHS,
-    ]
-    completed = subprocess.run(
-        command,
-        cwd=REPOSITORY_ROOT,
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-    )
-    if completed.returncode == 1:
-        changed = subprocess.run(
-            ["git", "diff", "--name-only", EXPECTED_GIT_COMMIT, "--", *RQ3_GUARDED_PATHS],
-            cwd=REPOSITORY_ROOT,
-            check=False,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-        ).stdout.strip()
+    """Compare the guarded sources with the hashes recorded from the benchmark commit.
+
+    The benchmark commit exists only in the original private repository, so the
+    comparison uses file hashes instead of Git history. Line endings are
+    normalised to LF because Git may convert them on checkout.
+    """
+    changed: list[str] = []
+    for relative, expected in RQ3_GUARDED_SHA256.items():
+        path = REPOSITORY_ROOT / relative
+        if not path.is_file():
+            changed.append(f"{relative} (missing)")
+            continue
+        content = path.read_bytes().replace(b"\r\n", b"\n")
+        if hashlib.sha256(content).hexdigest() != expected:
+            changed.append(relative)
+    if changed:
         raise RuntimeError(
             "RQ3 frozen-source guard failed. These files differ from benchmark commit "
-            f"{EXPECTED_GIT_COMMIT}: {changed or '<unknown>'}. Final RQ3 metrics were not generated."
+            f"{EXPECTED_GIT_COMMIT}: {', '.join(changed)}. Final RQ3 metrics were not generated."
         )
-    if completed.returncode != 0:
-        detail = completed.stderr.strip() or completed.stdout.strip() or "unknown Git error"
-        raise RuntimeError(f"RQ3 frozen-source guard could not run: {detail}")
     return {
         "status": "passed",
+        "method": "sha256-of-lf-normalised-content",
         "benchmarkGitCommit": EXPECTED_GIT_COMMIT,
-        "guardedPaths": RQ3_GUARDED_PATHS,
+        "guardedPaths": list(RQ3_GUARDED_SHA256),
+        "guardedSha256": RQ3_GUARDED_SHA256,
     }
 
 
@@ -751,7 +751,10 @@ def main() -> int:
         "benchmarkGitCommit": EXPECTED_GIT_COMMIT,
         "benchmarkTag": BENCHMARK_TAG,
         "benchmarkTagResolvedCommit": benchmark_tag_commit,
-        "benchmarkTagMatchesFrozenCommit": benchmark_tag_commit == EXPECTED_GIT_COMMIT,
+        # null when the tag is unavailable, as in the public repository.
+        "benchmarkTagMatchesFrozenCommit": (
+            None if benchmark_tag_commit is None else benchmark_tag_commit == EXPECTED_GIT_COMMIT
+        ),
         "benchmarkPackageLockSha256": EXPECTED_PACKAGE_LOCK_SHA256,
         "generatedProcessedFiles": relative_paths(generated_processed),
         "generatedFigures": relative_paths(generated_figures),

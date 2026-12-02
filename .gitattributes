@@ -1,0 +1,4 @@
+# These files are verified by SHA-256 over their exact bytes, so Git must not
+# convert their line endings on checkout.
+02_data/raw/**/*.json -text
+01_testbed/package-lock.json text eol=lf

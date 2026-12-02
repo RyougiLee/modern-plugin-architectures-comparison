@@ -114,7 +114,9 @@ A typical structure of this curated repository is:
 │   ├── requirements.txt
 │   └── README.md
 │
+├── .gitattributes
 ├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
@@ -331,6 +333,31 @@ The frozen final raw benchmark artefacts are stored under:
 02_data/raw/final/schema-v2/
 ```
 
+They consist of 62 JSON files (about 31 MB): 40 performance runs, 20 memory runs, and two batch manifests.
+
+### Getting the raw data
+
+The raw data are available in two ways:
+
+- **`main` branch:** a clone of `main` contains the files.
+- **Release `research-artifact-v1.0`:** download the attached `final-raw-data-schema-v2.zip` and extract it into the repository root.
+
+> **Note on v1.0:** the source snapshot tagged `research-artifact-v1.0` does not include the raw JSON files, because an ignore rule carried over from the private repository excluded them. Its `analyze_final.py` also needs the private Git history. To reproduce the analysis, use `main`. The raw data, the processed results, and the statistical calculations are the same as those used for the thesis.
+
+The validation script checks the files against this aggregate SHA-256, which is also reported in Appendix 1 of the thesis:
+
+```text
+307123daea13d1981afdab6793249025efcf968c8f50405b9520745e553ef64e
+```
+
+The hash depends on the exact file bytes, so do not reformat the files or convert their line endings.
+
+**Windows paths:** some file paths are up to 195 characters long. Clone with long-path support, or into a short folder such as `C:\thesis`:
+
+```powershell
+git clone -c core.longpaths=true https://github.com/RyougiLee/modern-plugin-architectures-comparison.git
+```
+
 Only the two final experiments listed in the provenance section are used for the thesis statistics.
 
 Pilot, exploratory, diagnostic, and older-schema data are excluded from the primary analysis.
@@ -382,6 +409,14 @@ python -m venv .analysis-venv
 .\.analysis-venv\Scripts\python.exe -m pip install -r 03_analysis\requirements.txt
 ```
 
+Install the testbed dependencies, which the final analysis needs for the RQ3 counter:
+
+```powershell
+Set-Location 01_testbed
+npm ci --ignore-scripts
+Set-Location ..
+```
+
 Run the validation gate:
 
 ```powershell
@@ -400,6 +435,8 @@ If a Python environment is already configured:
 python 03_analysis\validate_final.py
 python 03_analysis\analyze_final.py
 ```
+
+The final analysis overwrites the files in `02_data/processed/` and `02_data/figures/`. Use `git diff` to compare the regenerated results with the published ones. The CSV tables should be identical. The figures can differ slightly in rendering, because `requirements.txt` pins Matplotlib 3.10.7 while the published figures were generated with 3.11.2 (see `analysis_manifest.json`, which is also rewritten with the details of the new run).
 
 The final analysis:
 

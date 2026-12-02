@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "experimentId": "final-20260920172714537-a5a8831b",
+  "phase": "final",
+  "createdAt": "2026-09-20T17:27:14.539Z",
+  "updatedAt": "2026-09-20T17:27:32.715Z",
+  "behaviorOnFailure": "stop",
+  "plannedRunCount": 20,
+  "completedRunCount": 20,
+  "failedRunCount": 0,
+  "incompleteRunCount": 0,
+  "status": "completed",
+  "batchFailure": null,
+  "runs": [
+    {
+      "runId": "final-20260920172714537-a5a8831b-memory-nestjs-r1-20260920172714538-a26da654-e3f4-454a-88b4-91450bee7398",
+      "suite": "memory",
+      "framework": "nestjs",
+      "replicate": 1,
+      "status": "completed",
+      "artifactPath": "memory/nestjs/final-20260920172714537-a5a8831b-memory-nestjs-r1-20260920172714538-a26da654-e3f4-454a-88b4-91450bee7398.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172714537-a5a8831b-memory-cordis-r1-20260920172714538-2d7e5a13-7300-42c0-878b-7751fb8ce944",
+      "suite": "memory",
+      "framework": "cordis",
+      "replicate": 1,
+      "status": "completed",
+      "artifactPath": "memory/cordis/final-20260920172714537-a5a8831b-memory-cordis-r1-20260920172714538-2d7e5a13-7300-42c0-878b-7751fb8ce944.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172714537-a5a8831b-memory-cordis-r2-20260920172714538-c96a411d-c76b-4327-9005-d992ce40e260",
+      "suite": "memory",
+      "framework": "cordis",
+      "replicate": 2,
+      "status": "completed",
+      "artifactPath": "memory/cordis/final-20260920172714537-a5a8831b-memory-cordis-r2-20260920172714538-c96a411d-c76b-4327-9005-d992ce40e260.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172714537-a5a8831b-memory-nestjs-r2-20260920172714538-3c4d2864-b8c5-4245-9694-c9b41dfee59b",
+      "suite": "memory",
+      "framework": "nestjs",
+      "replicate": 2,
+      "status": "completed",
+      "artifactPath": "memory/nestjs/final-20260920172714537-a5a8831b-memory-nestjs-r2-20260920172714538-3c4d2864-b8c5-4245-9694-c9b41dfee59b.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172714537-a5a8831b-memory-nestjs-r3-20260920172714538-d68023df-81c1-41ce-889d-6614d324dc3f",
+      "suite": "memory",
+      "framework": "nestjs",
+      "replicate": 3,
+      "status": "completed",
+      "artifactPath": "memory/nestjs/final-20260920172714537-a5a8831b-memory-nestjs-r3-20260920172714538-d68023df-81c1-41ce-889d-6614d324dc3f.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172714537-a5a8831b-memory-cordis-r3-20260920172714538-71717f92-828a-468d-86b0-ec2a16167f9d",
+      "suite": "memory",
+      "framework": "cordis",
+      "replicate": 3,
+      "status": "completed",
+      "artifactPath": "memory/cordis/final-20260920172714537-a5a8831b-memory-cordis-r3-20260920172714538-71717f92-828a-468d-86b0-ec2a16167f9d.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172714537-a5a8831b-memory-cordis-r4-20260920172714538-d81fbc8f-a8f2-4b3c-9bc5-f9c96d292f81",
+      "suite": "memory",
+      "framework": "cordis",
+      "replicate": 4,
+      "status": "completed",
+      "artifactPath": "memory/cordis/final-20260920172714537-a5a8831b-memory-cordis-r4-20260920172714538-d81fbc8f-a8f2-4b3c-9bc5-f9c96d292f81.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172714537-a5a8831b-memory-nestjs-r4-20260920172714538-697f6f1d-74a4-4f1b-95ab-5c6f07a5e131",
+      "suite": "memory",
+      "framework": "nestjs",
+      "replicate": 4,
+      "status": "completed",
+      "artifactPath": "memory/nestjs/final-20260920172714537-a5a8831b-memory-nestjs-r4-20260920172714538-697f6f1d-74a4-4f1b-95ab-5c6f07a5e131.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172714537-a5a8831b-memory-nestjs-r5-20260920172714538-ba61d742-98a0-405c-bd42-9f315fc3849c",
+      "suite": "memory",
+      "framework": "nestjs",
+      "replicate": 5,
+      "status": "completed",
+      "artifactPath": "memory/nestjs/final-20260920172714537-a5a8831b-memory-nestjs-r5-20260920172714538-ba61d742-98a0-405c-bd42-9f315fc3849c.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172714537-a5a8831b-memory-cordis-r5-20260920172714538-892ffb64-08c7-4c91-8922-0a73bd11142f",
+      "suite": "memory",
+      "framework": "cordis",
+      "replicate": 5,
+      "status": "completed",
+      "artifactPath": "memory/cordis/final-20260920172714537-a5a8831b-memory-cordis-r5-20260920172714538-892ffb64-08c7-4c91-8922-0a73bd11142f.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172714537-a5a8831b-memory-cordis-r6-20260920172714538-d7b3040e-a40c-4411-9fed-35ec8c93dc4b",
+      "suite": "memory",
+      "framework": "cordis",
+      "replicate": 6,
+      "status": "completed",
+      "artifactPath": "memory/cordis/final-20260920172714537-a5a8831b-memory-cordis-r6-20260920172714538-d7b3040e-a40c-4411-9fed-35ec8c93dc4b.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172714537-a5a8831b-memory-nestjs-r6-20260920172714538-519036be-0d02-45e9-82b8-f1496fe4450b",
+      "suite": "memory",
+      "framework": "nestjs",
+      "replicate": 6,
+      "status": "completed",
+      "artifactPath": "memory/nestjs/final-20260920172714537-a5a8831b-memory-nestjs-r6-20260920172714538-519036be-0d02-45e9-82b8-f1496fe4450b.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172714537-a5a8831b-memory-nestjs-r7-20260920172714538-67f9149f-2767-46ef-b5b9-a4e66f8db299",
+      "suite": "memory",
+      "framework": "nestjs",
+      "replicate": 7,
+      "status": "completed",
+      "artifactPath": "memory/nestjs/final-20260920172714537-a5a8831b-memory-nestjs-r7-20260920172714538-67f9149f-2767-46ef-b5b9-a4e66f8db299.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172714537-a5a8831b-memory-cordis-r7-20260920172714538-6fc680c9-8dcd-439d-b1c2-ed44e8e31dfd",
+      "suite": "memory",
+      "framework": "cordis",
+      "replicate": 7,
+      "status": "completed",
+      "artifactPath": "memory/cordis/final-20260920172714537-a5a8831b-memory-cordis-r7-20260920172714538-6fc680c9-8dcd-439d-b1c2-ed44e8e31dfd.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172714537-a5a8831b-memory-cordis-r8-20260920172714538-0e52a477-06f6-44dc-a323-80f8635c2285",
+      "suite": "memory",
+      "framework": "cordis",
+      "replicate": 8,
+      "status": "completed",
+      "artifactPath": "memory/cordis/final-20260920172714537-a5a8831b-memory-cordis-r8-20260920172714538-0e52a477-06f6-44dc-a323-80f8635c2285.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172714537-a5a8831b-memory-nestjs-r8-20260920172714538-22f68eb2-bcd8-43ba-8481-54ea68c0f17c",
+      "suite": "memory",
+      "framework": "nestjs",
+      "replicate": 8,
+      "status": "completed",
+      "artifactPath": "memory/nestjs/final-20260920172714537-a5a8831b-memory-nestjs-r8-20260920172714538-22f68eb2-bcd8-43ba-8481-54ea68c0f17c.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172714537-a5a8831b-memory-nestjs-r9-20260920172714538-bb7ebc8c-bc97-4af3-9f4e-b989ca44c792",
+      "suite": "memory",
+      "framework": "nestjs",
+      "replicate": 9,
+      "status": "completed",
+      "artifactPath": "memory/nestjs/final-20260920172714537-a5a8831b-memory-nestjs-r9-20260920172714538-bb7ebc8c-bc97-4af3-9f4e-b989ca44c792.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172714537-a5a8831b-memory-cordis-r9-20260920172714538-9d9181dd-cb9b-4c82-87aa-aa86aca7f87b",
+      "suite": "memory",
+      "framework": "cordis",
+      "replicate": 9,
+      "status": "completed",
+      "artifactPath": "memory/cordis/final-20260920172714537-a5a8831b-memory-cordis-r9-20260920172714538-9d9181dd-cb9b-4c82-87aa-aa86aca7f87b.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172714537-a5a8831b-memory-cordis-r10-20260920172714538-cac23f6c-8fb2-415f-86fb-1f658123ddb3",
+      "suite": "memory",
+      "framework": "cordis",
+      "replicate": 10,
+      "status": "completed",
+      "artifactPath": "memory/cordis/final-20260920172714537-a5a8831b-memory-cordis-r10-20260920172714538-cac23f6c-8fb2-415f-86fb-1f658123ddb3.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172714537-a5a8831b-memory-nestjs-r10-20260920172714538-2b19ff64-89c0-4251-b3e8-65717c0a86cc",
+      "suite": "memory",
+      "framework": "nestjs",
+      "replicate": 10,
+      "status": "completed",
+      "artifactPath": "memory/nestjs/final-20260920172714537-a5a8831b-memory-nestjs-r10-20260920172714538-2b19ff64-89c0-4251-b3e8-65717c0a86cc.json",
+      "failure": null
+    }
+  ]
+}

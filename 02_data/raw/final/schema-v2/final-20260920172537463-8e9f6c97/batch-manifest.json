@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 2,
+  "experimentId": "final-20260920172537463-8e9f6c97",
+  "phase": "final",
+  "createdAt": "2026-09-20T17:25:37.466Z",
+  "updatedAt": "2026-09-20T17:26:22.987Z",
+  "behaviorOnFailure": "stop",
+  "plannedRunCount": 40,
+  "completedRunCount": 40,
+  "failedRunCount": 0,
+  "incompleteRunCount": 0,
+  "status": "completed",
+  "batchFailure": null,
+  "runs": [
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-nestjs-r1-20260920172537464-bdc9abca-7d82-4cc2-abba-08856bea2426",
+      "suite": "performance",
+      "framework": "nestjs",
+      "replicate": 1,
+      "status": "completed",
+      "artifactPath": "performance/nestjs/final-20260920172537463-8e9f6c97-performance-nestjs-r1-20260920172537464-bdc9abca-7d82-4cc2-abba-08856bea2426.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-cordis-r1-20260920172537464-0bb65b2e-a5c6-48a0-ba6c-02b9c0206488",
+      "suite": "performance",
+      "framework": "cordis",
+      "replicate": 1,
+      "status": "completed",
+      "artifactPath": "performance/cordis/final-20260920172537463-8e9f6c97-performance-cordis-r1-20260920172537464-0bb65b2e-a5c6-48a0-ba6c-02b9c0206488.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-cordis-r2-20260920172537464-d8b21f8e-7101-4f7c-9f0e-125bc1abadc5",
+      "suite": "performance",
+      "framework": "cordis",
+      "replicate": 2,
+      "status": "completed",
+      "artifactPath": "performance/cordis/final-20260920172537463-8e9f6c97-performance-cordis-r2-20260920172537464-d8b21f8e-7101-4f7c-9f0e-125bc1abadc5.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-nestjs-r2-20260920172537464-aff3c7ae-814b-4a9e-ad45-99f30cf4d0f1",
+      "suite": "performance",
+      "framework": "nestjs",
+      "replicate": 2,
+      "status": "completed",
+      "artifactPath": "performance/nestjs/final-20260920172537463-8e9f6c97-performance-nestjs-r2-20260920172537464-aff3c7ae-814b-4a9e-ad45-99f30cf4d0f1.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-nestjs-r3-20260920172537464-23fc8fa2-ccf3-4b77-8771-76383362e9ab",
+      "suite": "performance",
+      "framework": "nestjs",
+      "replicate": 3,
+      "status": "completed",
+      "artifactPath": "performance/nestjs/final-20260920172537463-8e9f6c97-performance-nestjs-r3-20260920172537464-23fc8fa2-ccf3-4b77-8771-76383362e9ab.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-cordis-r3-20260920172537464-2d43c36a-110e-496b-809e-691884b6b541",
+      "suite": "performance",
+      "framework": "cordis",
+      "replicate": 3,
+      "status": "completed",
+      "artifactPath": "performance/cordis/final-20260920172537463-8e9f6c97-performance-cordis-r3-20260920172537464-2d43c36a-110e-496b-809e-691884b6b541.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-cordis-r4-20260920172537464-f0c6277b-37b3-4b36-b925-1ca326998ab7",
+      "suite": "performance",
+      "framework": "cordis",
+      "replicate": 4,
+      "status": "completed",
+      "artifactPath": "performance/cordis/final-20260920172537463-8e9f6c97-performance-cordis-r4-20260920172537464-f0c6277b-37b3-4b36-b925-1ca326998ab7.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-nestjs-r4-20260920172537464-24021ebc-9ebb-4b91-a7f3-c1f1f28cd2ee",
+      "suite": "performance",
+      "framework": "nestjs",
+      "replicate": 4,
+      "status": "completed",
+      "artifactPath": "performance/nestjs/final-20260920172537463-8e9f6c97-performance-nestjs-r4-20260920172537464-24021ebc-9ebb-4b91-a7f3-c1f1f28cd2ee.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-nestjs-r5-20260920172537464-2a76778f-9d7b-4322-af40-1b3ef85bc430",
+      "suite": "performance",
+      "framework": "nestjs",
+      "replicate": 5,
+      "status": "completed",
+      "artifactPath": "performance/nestjs/final-20260920172537463-8e9f6c97-performance-nestjs-r5-20260920172537464-2a76778f-9d7b-4322-af40-1b3ef85bc430.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-cordis-r5-20260920172537464-4e8b20dd-9a8d-45c5-85d2-537e2cf04c3f",
+      "suite": "performance",
+      "framework": "cordis",
+      "replicate": 5,
+      "status": "completed",
+      "artifactPath": "performance/cordis/final-20260920172537463-8e9f6c97-performance-cordis-r5-20260920172537464-4e8b20dd-9a8d-45c5-85d2-537e2cf04c3f.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-cordis-r6-20260920172537464-24a9761d-76b2-4731-90bc-8cb7cbf502dd",
+      "suite": "performance",
+      "framework": "cordis",
+      "replicate": 6,
+      "status": "completed",
+      "artifactPath": "performance/cordis/final-20260920172537463-8e9f6c97-performance-cordis-r6-20260920172537464-24a9761d-76b2-4731-90bc-8cb7cbf502dd.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-nestjs-r6-20260920172537464-b0c565b4-a410-43fa-8902-b626b3300e3b",
+      "suite": "performance",
+      "framework": "nestjs",
+      "replicate": 6,
+      "status": "completed",
+      "artifactPath": "performance/nestjs/final-20260920172537463-8e9f6c97-performance-nestjs-r6-20260920172537464-b0c565b4-a410-43fa-8902-b626b3300e3b.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-nestjs-r7-20260920172537464-150166f0-1cea-486a-8de9-bb24411ec483",
+      "suite": "performance",
+      "framework": "nestjs",
+      "replicate": 7,
+      "status": "completed",
+      "artifactPath": "performance/nestjs/final-20260920172537463-8e9f6c97-performance-nestjs-r7-20260920172537464-150166f0-1cea-486a-8de9-bb24411ec483.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-cordis-r7-20260920172537464-dd936e99-33fc-4fbd-a040-7416927a6e34",
+      "suite": "performance",
+      "framework": "cordis",
+      "replicate": 7,
+      "status": "completed",
+      "artifactPath": "performance/cordis/final-20260920172537463-8e9f6c97-performance-cordis-r7-20260920172537464-dd936e99-33fc-4fbd-a040-7416927a6e34.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-cordis-r8-20260920172537464-93f38664-7618-4d44-b534-701f1c37e4b6",
+      "suite": "performance",
+      "framework": "cordis",
+      "replicate": 8,
+      "status": "completed",
+      "artifactPath": "performance/cordis/final-20260920172537463-8e9f6c97-performance-cordis-r8-20260920172537464-93f38664-7618-4d44-b534-701f1c37e4b6.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-nestjs-r8-20260920172537464-dff5ad4b-75f0-41ba-a824-b085f030d03e",
+      "suite": "performance",
+      "framework": "nestjs",
+      "replicate": 8,
+      "status": "completed",
+      "artifactPath": "performance/nestjs/final-20260920172537463-8e9f6c97-performance-nestjs-r8-20260920172537464-dff5ad4b-75f0-41ba-a824-b085f030d03e.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-nestjs-r9-20260920172537464-a22525f8-b9b2-47d5-b86e-647fff433112",
+      "suite": "performance",
+      "framework": "nestjs",
+      "replicate": 9,
+      "status": "completed",
+      "artifactPath": "performance/nestjs/final-20260920172537463-8e9f6c97-performance-nestjs-r9-20260920172537464-a22525f8-b9b2-47d5-b86e-647fff433112.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-cordis-r9-20260920172537464-00d19677-1fb0-4c39-b052-f91e0252ccfb",
+      "suite": "performance",
+      "framework": "cordis",
+      "replicate": 9,
+      "status": "completed",
+      "artifactPath": "performance/cordis/final-20260920172537463-8e9f6c97-performance-cordis-r9-20260920172537464-00d19677-1fb0-4c39-b052-f91e0252ccfb.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-cordis-r10-20260920172537464-a40175b7-c38f-473d-9684-5e0daf26db42",
+      "suite": "performance",
+      "framework": "cordis",
+      "replicate": 10,
+      "status": "completed",
+      "artifactPath": "performance/cordis/final-20260920172537463-8e9f6c97-performance-cordis-r10-20260920172537464-a40175b7-c38f-473d-9684-5e0daf26db42.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-nestjs-r10-20260920172537464-aba99b39-ea2a-4888-81e4-3876342f58bc",
+      "suite": "performance",
+      "framework": "nestjs",
+      "replicate": 10,
+      "status": "completed",
+      "artifactPath": "performance/nestjs/final-20260920172537463-8e9f6c97-performance-nestjs-r10-20260920172537464-aba99b39-ea2a-4888-81e4-3876342f58bc.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-nestjs-r11-20260920172537464-6ec3a3b8-7593-432e-92a7-10bc0807289c",
+      "suite": "performance",
+      "framework": "nestjs",
+      "replicate": 11,
+      "status": "completed",
+      "artifactPath": "performance/nestjs/final-20260920172537463-8e9f6c97-performance-nestjs-r11-20260920172537464-6ec3a3b8-7593-432e-92a7-10bc0807289c.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-cordis-r11-20260920172537464-587f5a80-49cb-4a3e-ae2d-4dabedae10b8",
+      "suite": "performance",
+      "framework": "cordis",
+      "replicate": 11,
+      "status": "completed",
+      "artifactPath": "performance/cordis/final-20260920172537463-8e9f6c97-performance-cordis-r11-20260920172537464-587f5a80-49cb-4a3e-ae2d-4dabedae10b8.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-cordis-r12-20260920172537464-def361f7-caac-4573-b9d7-ec943615af90",
+      "suite": "performance",
+      "framework": "cordis",
+      "replicate": 12,
+      "status": "completed",
+      "artifactPath": "performance/cordis/final-20260920172537463-8e9f6c97-performance-cordis-r12-20260920172537464-def361f7-caac-4573-b9d7-ec943615af90.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-nestjs-r12-20260920172537464-9389943a-fa1a-4766-8026-af6e1d72d55d",
+      "suite": "performance",
+      "framework": "nestjs",
+      "replicate": 12,
+      "status": "completed",
+      "artifactPath": "performance/nestjs/final-20260920172537463-8e9f6c97-performance-nestjs-r12-20260920172537464-9389943a-fa1a-4766-8026-af6e1d72d55d.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-nestjs-r13-20260920172537464-5b1e1bb3-af31-4031-bb55-b100818947ca",
+      "suite": "performance",
+      "framework": "nestjs",
+      "replicate": 13,
+      "status": "completed",
+      "artifactPath": "performance/nestjs/final-20260920172537463-8e9f6c97-performance-nestjs-r13-20260920172537464-5b1e1bb3-af31-4031-bb55-b100818947ca.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-cordis-r13-20260920172537464-895f488f-e506-4fac-979c-2b622605c9e5",
+      "suite": "performance",
+      "framework": "cordis",
+      "replicate": 13,
+      "status": "completed",
+      "artifactPath": "performance/cordis/final-20260920172537463-8e9f6c97-performance-cordis-r13-20260920172537464-895f488f-e506-4fac-979c-2b622605c9e5.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-cordis-r14-20260920172537464-50034711-5e43-4cd2-bb35-d6fb29e80565",
+      "suite": "performance",
+      "framework": "cordis",
+      "replicate": 14,
+      "status": "completed",
+      "artifactPath": "performance/cordis/final-20260920172537463-8e9f6c97-performance-cordis-r14-20260920172537464-50034711-5e43-4cd2-bb35-d6fb29e80565.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-nestjs-r14-20260920172537464-ba6d860d-dde8-401a-9841-de6d163e4767",
+      "suite": "performance",
+      "framework": "nestjs",
+      "replicate": 14,
+      "status": "completed",
+      "artifactPath": "performance/nestjs/final-20260920172537463-8e9f6c97-performance-nestjs-r14-20260920172537464-ba6d860d-dde8-401a-9841-de6d163e4767.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-nestjs-r15-20260920172537464-0f9e3919-5782-4096-86a0-e57ecda26875",
+      "suite": "performance",
+      "framework": "nestjs",
+      "replicate": 15,
+      "status": "completed",
+      "artifactPath": "performance/nestjs/final-20260920172537463-8e9f6c97-performance-nestjs-r15-20260920172537464-0f9e3919-5782-4096-86a0-e57ecda26875.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-cordis-r15-20260920172537464-d0c46cc7-3f3b-495d-8848-a81d48d9a58a",
+      "suite": "performance",
+      "framework": "cordis",
+      "replicate": 15,
+      "status": "completed",
+      "artifactPath": "performance/cordis/final-20260920172537463-8e9f6c97-performance-cordis-r15-20260920172537464-d0c46cc7-3f3b-495d-8848-a81d48d9a58a.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-cordis-r16-20260920172537464-e287fb40-4d9e-4096-b57e-819bc01a1d82",
+      "suite": "performance",
+      "framework": "cordis",
+      "replicate": 16,
+      "status": "completed",
+      "artifactPath": "performance/cordis/final-20260920172537463-8e9f6c97-performance-cordis-r16-20260920172537464-e287fb40-4d9e-4096-b57e-819bc01a1d82.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-nestjs-r16-20260920172537464-23e30741-1c08-48c4-a034-c5d1d2998d6a",
+      "suite": "performance",
+      "framework": "nestjs",
+      "replicate": 16,
+      "status": "completed",
+      "artifactPath": "performance/nestjs/final-20260920172537463-8e9f6c97-performance-nestjs-r16-20260920172537464-23e30741-1c08-48c4-a034-c5d1d2998d6a.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-nestjs-r17-20260920172537464-16abab94-2c52-4b50-a0ff-ff14e4d16075",
+      "suite": "performance",
+      "framework": "nestjs",
+      "replicate": 17,
+      "status": "completed",
+      "artifactPath": "performance/nestjs/final-20260920172537463-8e9f6c97-performance-nestjs-r17-20260920172537464-16abab94-2c52-4b50-a0ff-ff14e4d16075.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-cordis-r17-20260920172537464-611e9401-0c60-4d1e-b30f-2e12c409e57a",
+      "suite": "performance",
+      "framework": "cordis",
+      "replicate": 17,
+      "status": "completed",
+      "artifactPath": "performance/cordis/final-20260920172537463-8e9f6c97-performance-cordis-r17-20260920172537464-611e9401-0c60-4d1e-b30f-2e12c409e57a.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-cordis-r18-20260920172537464-03951a55-8029-43b3-8894-c3533a61fef3",
+      "suite": "performance",
+      "framework": "cordis",
+      "replicate": 18,
+      "status": "completed",
+      "artifactPath": "performance/cordis/final-20260920172537463-8e9f6c97-performance-cordis-r18-20260920172537464-03951a55-8029-43b3-8894-c3533a61fef3.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-nestjs-r18-20260920172537464-82559bce-dce2-434e-a16f-9385bfaa2526",
+      "suite": "performance",
+      "framework": "nestjs",
+      "replicate": 18,
+      "status": "completed",
+      "artifactPath": "performance/nestjs/final-20260920172537463-8e9f6c97-performance-nestjs-r18-20260920172537464-82559bce-dce2-434e-a16f-9385bfaa2526.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-nestjs-r19-20260920172537464-f645b5e8-07da-4ad0-8d17-8b90025fb04a",
+      "suite": "performance",
+      "framework": "nestjs",
+      "replicate": 19,
+      "status": "completed",
+      "artifactPath": "performance/nestjs/final-20260920172537463-8e9f6c97-performance-nestjs-r19-20260920172537464-f645b5e8-07da-4ad0-8d17-8b90025fb04a.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-cordis-r19-20260920172537464-0bbdbf02-8dce-43ee-8d4f-20a3549dcd75",
+      "suite": "performance",
+      "framework": "cordis",
+      "replicate": 19,
+      "status": "completed",
+      "artifactPath": "performance/cordis/final-20260920172537463-8e9f6c97-performance-cordis-r19-20260920172537464-0bbdbf02-8dce-43ee-8d4f-20a3549dcd75.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-cordis-r20-20260920172537464-30585d2f-f132-4ebd-9f9e-c44ae5ac3f06",
+      "suite": "performance",
+      "framework": "cordis",
+      "replicate": 20,
+      "status": "completed",
+      "artifactPath": "performance/cordis/final-20260920172537463-8e9f6c97-performance-cordis-r20-20260920172537464-30585d2f-f132-4ebd-9f9e-c44ae5ac3f06.json",
+      "failure": null
+    },
+    {
+      "runId": "final-20260920172537463-8e9f6c97-performance-nestjs-r20-20260920172537464-ee28907d-1938-4584-81e0-d72b22a57952",
+      "suite": "performance",
+      "framework": "nestjs",
+      "replicate": 20,
+      "status": "completed",
+      "artifactPath": "performance/nestjs/final-20260920172537463-8e9f6c97-performance-nestjs-r20-20260920172537464-ee28907d-1938-4584-81e0-d72b22a57952.json",
+      "failure": null
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "manifest": {
+    "schemaVersion": 2,
+    "experimentId": "final-20260920172714537-a5a8831b",
+    "runId": "final-20260920172714537-a5a8831b-memory-nestjs-r10-20260920172714538-2b19ff64-89c0-4251-b3e8-65717c0a86cc",
+    "createdAt": "2026-09-20T17:27:32.686Z",
+    "phase": "final",
+    "suite": "memory",
+    "framework": "nestjs",
+    "scenario": "nominal",
+    "replicate": 10,
+    "nodeVersion": "v24.18.0",
+    "packageVersions": {
+      "@nestjs/common": "11.2.5",
+      "@nestjs/core": "11.2.5",
+      "cordis": "3.18.1",
+      "reflect-metadata": "0.2.2",
+      "rxjs": "7.8.2",
+      "@types/node": "24.13.5",
+      "typescript": "5.9.3"
+    },
+    "operatingSystem": {
+      "platform": "win32",
+      "release": "10.0.26200",
+      "architecture": "x64",
+      "cpuModel": "12th Gen Intel(R) Core(TM) i7-12700H",
+      "logicalCpuCount": 20
+    },
+    "gitCommit": "5dab909c7ebcc08046e5aa23bac29815b605e48b",
+    "workingTreeDirty": false,
+    "packageLockSha256": "09df3eb847d97ae0852e56f8f0b31c20e0e977a55c4c95b65b0b03b0e87d8263",
+    "parameters": {
+      "payloadSizeBytes": 4096,
+      "subscriptionCount": 4,
+      "eventCount": 32,
+      "memoryWarmupCycles": 100,
+      "lifecycleCycles": 2000,
+      "checkpoints": [
+        0,
+        100,
+        250,
+        500,
+        1000,
+        1500,
+        2000
+      ],
+      "forceGc": true
+    },
+    "forcedGc": true
+  },
+  "records": [
+    {
+      "checkpointCycle": 0,
+      "rss": 70279168,
+      "heapTotal": 30908416,
+      "heapUsed": 11201472,
+      "external": 3002210,
+      "arrayBuffers": 277481,
+      "ledger": {
+        "activeSubscriptions": 0,
+        "totalActiveResources": 0,
+        "owners": []
+      },
+      "forcedGc": true
+    },
+    {
+      "checkpointCycle": 100,
+      "rss": 71032832,
+      "heapTotal": 30384128,
+      "heapUsed": 11283472,
+      "external": 2876572,
+      "arrayBuffers": 143611,
+      "ledger": {
+        "activeSubscriptions": 0,
+        "totalActiveResources": 0,
+        "owners": []
+      },
+      "forcedGc": true
+    },
+    {
+      "checkpointCycle": 250,
+      "rss": 70426624,
+      "heapTotal": 31170560,
+      "heapUsed": 11392104,
+      "external": 3077276,
+      "arrayBuffers": 332027,
+      "ledger": {
+        "activeSubscriptions": 0,
+        "totalActiveResources": 0,
+        "owners": []
+      },
+      "forcedGc": true
+    },
+    {
+      "checkpointCycle": 500,
+      "rss": 78471168,
+      "heapTotal": 31170560,
+      "heapUsed": 11718032,
+      "external": 3486876,
+      "arrayBuffers": 381179,
+      "ledger": {
+        "activeSubscriptions": 0,
+        "totalActiveResources": 0,
+        "owners": []
+      },
+      "forcedGc": true
+    },
+    {
+      "checkpointCycle": 1000,
+      "rss": 78839808,
+      "heapTotal": 31694848,
+      "heapUsed": 12068816,
+      "external": 2933916,
+      "arrayBuffers": 209147,
+      "ledger": {
+        "activeSubscriptions": 0,
+        "totalActiveResources": 0,
+        "owners": []
+      },
+      "forcedGc": true
+    },
+    {
+      "checkpointCycle": 1500,
+      "rss": 78168064,
+      "heapTotal": 31956992,
+      "heapUsed": 12374920,
+      "external": 2974876,
+      "arrayBuffers": 143611,
+      "ledger": {
+        "activeSubscriptions": 0,
+        "totalActiveResources": 0,
+        "owners": []
+      },
+      "forcedGc": true
+    },
+    {
+      "checkpointCycle": 2000,
+      "rss": 78274560,
+      "heapTotal": 32481280,
+      "heapUsed": 12745008,
+      "external": 2978972,
+      "arrayBuffers": 143611,
+      "ledger": {
+        "activeSubscriptions": 0,
+        "totalActiveResources": 0,
+        "owners": []
+      },
+      "forcedGc": true
+    }
+  ],
+  "memoryDiagnostics": {
+    "baselineCheckpointCycle": 0,
+    "checkpointDeltas": [
+      {
+        "checkpointCycle": 0,
+        "heapUsedDeltaFromBaseline": 0,
+        "rssDeltaFromBaseline": 0,
+        "externalDeltaFromBaseline": 0,
+        "arrayBuffersDeltaFromBaseline": 0
+      },
+      {
+        "checkpointCycle": 100,
+        "heapUsedDeltaFromBaseline": 82000,
+        "rssDeltaFromBaseline": 753664,
+        "externalDeltaFromBaseline": -125638,
+        "arrayBuffersDeltaFromBaseline": -133870
+      },
+      {
+        "checkpointCycle": 250,
+        "heapUsedDeltaFromBaseline": 190632,
+        "rssDeltaFromBaseline": 147456,
+        "externalDeltaFromBaseline": 75066,
+        "arrayBuffersDeltaFromBaseline": 54546
+      },
+      {
+        "checkpointCycle": 500,
+        "heapUsedDeltaFromBaseline": 516560,
+        "rssDeltaFromBaseline": 8192000,
+        "externalDeltaFromBaseline": 484666,
+        "arrayBuffersDeltaFromBaseline": 103698
+      },
+      {
+        "checkpointCycle": 1000,
+        "heapUsedDeltaFromBaseline": 867344,
+        "rssDeltaFromBaseline": 8560640,
+        "externalDeltaFromBaseline": -68294,
+        "arrayBuffersDeltaFromBaseline": -68334
+      },
+      {
+        "checkpointCycle": 1500,
+        "heapUsedDeltaFromBaseline": 1173448,
+        "rssDeltaFromBaseline": 7888896,
+        "externalDeltaFromBaseline": -27334,
+        "arrayBuffersDeltaFromBaseline": -133870
+      },
+      {
+        "checkpointCycle": 2000,
+        "heapUsedDeltaFromBaseline": 1543536,
+        "rssDeltaFromBaseline": 7995392,
+        "externalDeltaFromBaseline": -23238,
+        "arrayBuffersDeltaFromBaseline": -133870
+      }
+    ]
+  },
+  "validation": {
+    "completedCycles": 2000,
+    "expectedCycles": 2000,
+    "warmupCyclesCompleted": 100,
+    "checksumsVerified": true,
+    "registrationsVerified": true,
+    "expectedSubscriptionsPerPlugin": 4,
+    "maximumObservedSubscriptions": 4,
+    "resourcesReleased": true
+  }
+}

@@ -3,8 +3,16 @@
 01_testbed/results/*
 !01_testbed/results/.gitkeep
 
+# Only the two frozen final experiments reported in the thesis are published.
+# New runs stay ignored, because final-mode runs require a clean working tree.
 02_data/raw/*
 !02_data/raw/.gitkeep
+!02_data/raw/final/
+02_data/raw/final/*
+!02_data/raw/final/schema-v2/
+02_data/raw/final/schema-v2/*
+!02_data/raw/final/schema-v2/final-20260920172537463-8e9f6c97/
+!02_data/raw/final/schema-v2/final-20260920172714537-a5a8831b/
 
 __pycache__/
 *.pyc

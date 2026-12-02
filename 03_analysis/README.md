@@ -25,6 +25,17 @@ python -m venv .analysis-venv
 
 The virtual environment is local tooling and should not be committed.
 
+The complete analysis also runs the RQ3 counter, which needs Node.js and the
+testbed dependencies:
+
+```powershell
+Set-Location 01_testbed
+npm ci --ignore-scripts
+Set-Location ..
+```
+
+The validation gate alone does not need Node.js.
+
 ## Commands
 
 Run the validation gate independently:
@@ -54,9 +65,17 @@ start the analysis from a clean working tree.
 
 Before running the frozen RQ3 counter, the analysis compares both counted
 adapter files, the counting script, and the `rq3-sloc-v2` specification against
-benchmark commit `5dab909c7ebcc08046e5aa23bac29815b605e48b`. It aborts RQ3
-generation if any guarded source differs. The regenerated metrics are also
-checked against the audited `rq3-sloc-v2` values.
+their SHA-256 hashes at benchmark commit
+`5dab909c7ebcc08046e5aa23bac29815b605e48b`. It aborts RQ3 generation if any
+guarded source differs. The regenerated metrics are also checked against the
+audited `rq3-sloc-v2` values.
+
+Version 1.1.0 of the analysis script, which produced the published results,
+compared these files through Git history. That commit exists only in the
+original private repository, so version 1.1.1 compares file hashes instead. The
+statistical calculations are unchanged. In a manifest generated from this
+repository, `benchmarkTagResolvedCommit` and `benchmarkTagMatchesFrozenCommit`
+are `null` because the original tag is not available here.
 
 ## Statistical scope
 
