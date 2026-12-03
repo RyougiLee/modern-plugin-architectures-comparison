@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this research artefact, please cite the thesis given under preferred-citation."
+type: software
+title: "Research artefact for: Evaluating Spatio-Temporal Composability in Modern Plugin Architectures"
+version: "1.1"
+authors:
+  - family-names: "Li"
+    given-names: "Zongru"
+    affiliation: "Metropolia University of Applied Sciences"
+license: MIT
+repository-code: "https://github.com/RyougiLee/modern-plugin-architectures-comparison"
+preferred-citation:
+  type: thesis
+  thesis-type: "Bachelor's thesis"
+  title: "Evaluating Spatio-Temporal Composability in Modern Plugin Architectures: A Comparative Study of Cordis and NestJS"
+  authors:
+    - family-names: "Li"
+      given-names: "Zongru"
+      affiliation: "Metropolia University of Applied Sciences"
+  institution:
+    name: "Metropolia University of Applied Sciences"
+  year: 2026
+  url: "https://urn.fi/URN:NBN:fi:amk-2026102128143"

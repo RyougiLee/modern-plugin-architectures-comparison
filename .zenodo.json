@@ -1,0 +1,30 @@
+{
+  "title": "Research artefact for: Evaluating Spatio-Temporal Composability in Modern Plugin Architectures",
+  "upload_type": "software",
+  "description": "This research artefact compares two ways of loading and unloading plugins at runtime, Cordis 3.18.1 and an adapter built on NestJS 11.2.5, under the same workload. The median total time per lifecycle cycle was 375.35 µs for Cordis and 36.05 µs for the NestJS adapter, a ratio of medians of about 10.4. The plugin-lifecycle code took 15 source lines with Cordis and 26 in the NestJS adapter. Both implementations passed every resource-ledger check, but the NestJS 11.2.5 adapter leaked about 770 B per cycle through its ModuleRef.create() path; the cause is traced in Appendix 3 of the thesis, and the NestJS project fixed it upstream after the final data collection. The results apply only to the tested implementations and workload.",
+  "creators": [
+    {
+      "name": "Li, Zongru",
+      "affiliation": "Metropolia University of Applied Sciences"
+    }
+  ],
+  "license": "mit",
+  "version": "1.1",
+  "keywords": [
+    "nodejs",
+    "typescript",
+    "plugin architecture",
+    "benchmark",
+    "memory leak",
+    "NestJS",
+    "Cordis",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://urn.fi/URN:NBN:fi:amk-2026102128143",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-thesis"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Evaluating Spatio-Temporal Composability in Modern Plugin Architectures
 
-## At a glance
+## At a Glance
 
 - **Question:** how do two ways of loading and unloading plugins at runtime, Cordis 3.18.1 and an adapter built on NestJS 11.2.5, differ in resource cleanup, latency, and lifecycle code under the same workload?
 - **Latency:** the median total time per lifecycle cycle was 375.35 µs for Cordis and 36.05 µs for the NestJS adapter, a ratio of medians of about 10.4. Almost the whole gap is in loading and disposal.
@@ -168,7 +168,7 @@ Memory:
 final-20260920172714537-a5a8831b
 ```
 
-### Important provenance note
+### Important Provenance Note
 
 This public repository has its **own Git history** because it was created as a curated research artefact after the thesis experiments had been completed.
 
@@ -286,13 +286,7 @@ npm test
 
 The test suite verifies benchmark behaviour, adapter equivalence, lifecycle cleanup, process isolation, checkpoint validation, and output safety.
 
-For additional runner and testbed details, see:
-
-```text
-01_testbed/README.md
-```
-
-if that file is included in the public snapshot.
+For additional runner and testbed details, see [`01_testbed/README.md`](01_testbed/README.md).
 
 ---
 
@@ -349,7 +343,7 @@ The frozen final raw benchmark artefacts are stored under:
 
 They consist of 62 JSON files (about 31 MB): 40 performance runs, 20 memory runs, and two batch manifests.
 
-### Getting the raw data
+### Getting the Raw Data
 
 The raw data are available in two ways:
 
@@ -508,7 +502,7 @@ If diagnostic artefacts are not included in this public snapshot, the thesis con
 
 ---
 
-## Root cause and upstream fix (thesis Appendix 3)
+## Root Cause and Upstream Fix (Thesis Appendix 3)
 
 The analysis in this section is reported in Appendix 3 of the thesis. It was carried out after the final benchmark runs of 20 September 2026 and before the thesis was completed. It is not part of the final benchmark statistics.
 
