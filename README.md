@@ -1,5 +1,21 @@
 # Evaluating Spatio-Temporal Composability in Modern Plugin Architectures
 
+## At a glance
+
+- **Question:** how do two ways of loading and unloading plugins at runtime, Cordis 3.18.1 and an adapter built on NestJS 11.2.5, differ in resource cleanup, latency, and lifecycle code under the same workload?
+- **Latency:** the median total time per lifecycle cycle was 375.35 µs for Cordis and 36.05 µs for the NestJS adapter, a ratio of medians of about 10.4. Almost the whole gap is in loading and disposal.
+- **Code size:** the plugin-lifecycle code took 15 source lines with Cordis, about 42% fewer than the 26 lines in the NestJS adapter. The framework-orchestration code was slightly larger with Cordis (53 lines against 48).
+- **Memory:** both implementations passed every resource-ledger check, but NestJS 11.2.5 leaked about 770 B per cycle. The cause is traced in Appendix 3 of the thesis, and the NestJS project fixed it upstream after the final data collection.
+- **Thesis:** <https://urn.fi/URN:NBN:fi:amk-2026102128143>
+
+![Total lifecycle latency per process replicate for NestJS and Cordis](02_data/figures/rq2_total_latency.png)
+
+![Post-GC heapUsed change over 2,000 lifecycle cycles for NestJS and Cordis](02_data/figures/rq1_heap_used_delta.png)
+
+> **Scope note:** the NestJS side is a testbed-defined lifecycle adapter built on NestJS dynamic instantiation. It is not presented as a native NestJS hot-unload mechanism.
+
+---
+
 This repository is the **public research artefact** associated with the Bachelor of Engineering thesis:
 
 > **Evaluating Spatio-Temporal Composability in Modern Plugin Architectures: A Comparative Study of Cordis and NestJS**
@@ -12,8 +28,6 @@ The thesis compares two plugin-style lifecycle approaches under the same determi
 - A **NestJS-based lifecycle adapter** using NestJS dependency injection and `ModuleRef.create()`, with explicit plugin-level disposal.
 
 This repository contains only the files required to inspect and reproduce the experimental work. The complete thesis-development repository remains private.
-
-> **Scope note:** the NestJS side is a testbed-defined lifecycle adapter built on NestJS dynamic instantiation. It is not presented as a native NestJS hot-unload mechanism.
 
 ---
 
@@ -436,7 +450,7 @@ python 03_analysis\validate_final.py
 python 03_analysis\analyze_final.py
 ```
 
-The final analysis overwrites the files in `02_data/processed/` and `02_data/figures/`. Use `git diff` to compare the regenerated results with the published ones. The CSV tables should be identical. The figures can differ slightly in rendering, because `requirements.txt` pins Matplotlib 3.10.7 while the published figures were generated with 3.11.2 (see `analysis_manifest.json`, which is also rewritten with the details of the new run).
+The final analysis overwrites the files in `02_data/processed/` and `02_data/figures/`. Use `git diff` to compare the regenerated results with the published ones. The CSV tables should be identical. `requirements.txt` pins Matplotlib 3.11.2, the version that generated the published figures, so the PNG figures are reproduced pixel for pixel. The snapshot tagged `research-artifact-v1.0` listed 3.10.7, which renders them slightly differently. The PDF figures contain a creation date and therefore differ at the byte level, and `analysis_manifest.json` is rewritten with the details of the new run.
 
 The final analysis:
 
@@ -486,9 +500,34 @@ They are deliberately separate from the final benchmark statistics.
 
 The diagnostic investigation observed that plugin-related objects remained reachable in the tested NestJS dynamic-instantiation path after repeated lifecycle cycles, while the corresponding Cordis plugin-instance count did not show the same accumulation.
 
-This diagnostic evidence does **not** establish a universal NestJS memory leak and does not replace the primary RQ1 measurements.
+This diagnostic evidence does **not** establish a universal NestJS memory leak and does not replace the primary RQ1 measurements. The cause of the retention is described in [Root cause and upstream fix](#root-cause-and-upstream-fix-thesis-appendix-3).
 
 If diagnostic artefacts are not included in this public snapshot, the thesis conclusions remain reproducible from the final benchmark data.
+
+---
+
+## Root cause and upstream fix (thesis Appendix 3)
+
+The analysis in this section is reported in Appendix 3 of the thesis. It was carried out after the final benchmark runs of 20 September 2026 and before the thesis was completed. It is not part of the final benchmark statistics.
+
+**Observation.** Both implementations passed every resource-ledger check. In the NestJS path, however, post-GC `heapUsed` grew by about 770 B per lifecycle cycle. At 2,000 cycles, the median change from the baseline was 1.472 MiB for the NestJS adapter and 0.153 MiB for Cordis.
+
+**Cause.** In NestJS 11.2.5, each `ModuleRef.create()` call creates an internal `InstanceWrapper` object. This object stayed registered under the long-lived singleton dependency of the created class, so it was never released. The retained objects were internal to the framework, and the adapter's own cleanup could not remove them.
+
+**Minimal reproduction.** Table 6 in Appendix 3 reports post-GC `heapUsed` after 20,000 `ModuleRef.create()` calls for a class with a constructor dependency (median of three runs):
+
+| NestJS version | `heapUsed` change |
+|---|---:|
+| 11.2.5 (version used in the benchmark) | +13.18 MiB |
+| 12.2.0 (version with the fix) | +0.22 MiB |
+
+The reproduction script is not included in this repository. The frozen memory suite was not re-run with the fixed version, which the thesis states as a limitation in Section 6.3.
+
+**Upstream fix.** The NestJS project fixed the defect in [pull request #18137](https://github.com/nestjs/nest/pull/18137), merged on 13 October 2026, and released the fix in [NestJS 12.2.0](https://github.com/nestjs/nest/releases/tag/v12.2.0) on 19 October 2026. The fix was written by NestJS contributors and is independent of this thesis.
+
+*Added after the thesis:* the fix was also backported to the 11.x line in [NestJS 11.2.10](https://github.com/nestjs/nest/releases/tag/v11.2.10), released on 12 November 2026.
+
+**Scope.** The memory difference is specific to the `ModuleRef.create()` path in NestJS 11.2.5. It is not a property of the two lifecycle models.
 
 ---
 
@@ -496,12 +535,23 @@ If diagnostic artefacts are not included in this public snapshot, the thesis con
 
 Under the frozen workload:
 
-- both implementations released the benchmark-controlled event subscriptions correctly;
-- the NestJS-based lifecycle path showed continued post-GC `heapUsed` growth across the measured lifecycle cycles;
-- the Cordis path reached a small post-GC `heapUsed` plateau;
+- both implementations released the benchmark-controlled event subscriptions correctly, and every resource-ledger check passed;
+- the NestJS-based lifecycle path showed continued post-GC `heapUsed` growth across the measured lifecycle cycles, reaching a median change of 1.472 MiB at 2,000 cycles (about 770 B per cycle);
+- the Cordis path reached a small post-GC `heapUsed` plateau, with a median change of 0.153 MiB at 2,000 cycles;
 - other process-memory fields did not all favour the same framework;
-- the NestJS-based adapter showed substantially lower lifecycle-operation latency;
-- Cordis required fewer plugin-lifecycle and cleanup lines, while its framework-orchestration region was slightly larger.
+- the NestJS-based adapter showed substantially lower lifecycle-operation latency (see the table below);
+- Cordis required fewer plugin-lifecycle lines (15 against 26, about 42% fewer) and cleanup lines (17 against 22), while its framework-orchestration region was slightly larger (53 against 48).
+
+| Median latency per lifecycle cycle | NestJS adapter | Cordis |
+|---|---:|---:|
+| Load | 34.45 µs | 289.15 µs |
+| Exercise (shared workload) | 1.00 µs | 1.10 µs |
+| Dispose | 0.50 µs | 82.45 µs |
+| Total | 36.05 µs | 375.35 µs |
+
+The ratio of the median totals is about 10.4, and almost the whole gap is in loading and disposal.
+
+The NestJS `heapUsed` growth was traced to a defect in NestJS 11.2.5 that has since been fixed upstream (see [Root cause and upstream fix](#root-cause-and-upstream-fix-thesis-appendix-3)). It is not a property of the NestJS-based lifecycle model.
 
 These findings apply to the tested lifecycle implementations and workload only. They should not be interpreted as a universal ranking of NestJS and Cordis.
 
@@ -529,10 +579,16 @@ The public repository preserves the artefacts needed to inspect this chain even 
 
 ---
 
+## Citation
+
+Please cite the thesis as:
+
+> Li, Z. (2026) *Evaluating Spatio-Temporal Composability in Modern Plugin Architectures: A Comparative Study of Cordis and NestJS*. Bachelor's thesis, Metropolia University of Applied Sciences. Available at: <https://urn.fi/URN:NBN:fi:amk-2026102128143>
+
+---
+
 ## Author
 
 **Zongru Li**  
 Bachelor of Engineering, Information Technology  
 Metropolia University of Applied Sciences
-
-Thesis: Li, Z. (2026) *Evaluating Spatio-Temporal Composability in Modern Plugin Architectures: A Comparative Study of Cordis and NestJS*. Bachelor's thesis, Metropolia University of Applied Sciences. Available at: <https://urn.fi/URN:NBN:fi:amk-2026102128143>
