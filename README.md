@@ -450,6 +450,8 @@ python 03_analysis\validate_final.py
 python 03_analysis\analyze_final.py
 ```
 
+From version 1.1 on, the analysis also runs from the release archive without Git.
+
 The final analysis overwrites the files in `02_data/processed/` and `02_data/figures/`. Use `git diff` to compare the regenerated results with the published ones. The CSV tables should be identical. `requirements.txt` pins Matplotlib 3.11.2, the version that generated the published figures, so the PNG figures are reproduced pixel for pixel. The snapshot tagged `research-artifact-v1.0` listed 3.10.7, which renders them slightly differently. The PDF figures contain a creation date and therefore differ at the byte level, and `analysis_manifest.json` is rewritten with the details of the new run.
 
 The final analysis:

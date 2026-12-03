@@ -2,3 +2,7 @@
 # convert their line endings on checkout.
 02_data/raw/**/*.json -text
 01_testbed/package-lock.json text eol=lf
+
+# git archive, and therefore the source archives on GitHub, replaces the
+# placeholder in this file with the commit hash and date.
+03_analysis/source_revision.txt export-subst

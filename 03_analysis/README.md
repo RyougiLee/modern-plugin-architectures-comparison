@@ -77,6 +77,25 @@ statistical calculations are unchanged. In a manifest generated from this
 repository, `benchmarkTagResolvedCommit` and `benchmarkTagMatchesFrozenCommit`
 are `null` because the original tag is not available here.
 
+Changes in this directory since the release `research-artifact-v1.0`, which
+contains script version 1.1.0:
+
+- The check of the frozen RQ3 sources compares SHA-256 file hashes instead of
+  the private Git history, and the manifest records the method and the hashes
+  (version 1.1.1).
+- `benchmarkTagMatchesFrozenCommit` is `null` instead of `false` when the
+  benchmark tag is not available (version 1.1.1).
+- Without a `.git` directory, the source commit is read from
+  `source_revision.txt`, which is filled in when a source archive is created. If
+  no commit can be determined, the script prints a warning and records `null`
+  instead of stopping. The new manifest field `sourceRevisionOrigin` is `git`,
+  `archive`, or `null` (version 1.1.2).
+- `requirements.txt` pins Matplotlib 3.11.2, the version that produced the
+  published figures; v1.0 listed 3.10.7, which renders them slightly differently.
+
+`validate_final.py` and the functions in `analyze_final.py` that calculate the
+statistics and draw the figures are unchanged.
+
 ## Statistical scope
 
 The independent RQ2 unit is one fresh Node.js process replicate. Each run's

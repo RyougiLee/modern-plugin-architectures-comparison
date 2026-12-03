@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -33,10 +34,11 @@ from validate_final import (
 )
 
 
-ANALYSIS_VERSION = "1.1.1"
+ANALYSIS_VERSION = "1.1.2"
 BENCHMARK_TAG = "thesis-benchmark-final-v1"
 JITTER_SEED = 20260920
 FIGURES_ROOT = REPOSITORY_ROOT / "02_data" / "figures"
+SOURCE_REVISION_PATH = REPOSITORY_ROOT / "03_analysis" / "source_revision.txt"
 FRAMEWORK_ORDER = ["nestjs", "cordis"]
 FRAMEWORK_LABELS = {"nestjs": "NestJS", "cordis": "Cordis"}
 FRAMEWORK_COLORS = {"nestjs": "#35618D", "cordis": "#D47A2B"}
@@ -544,6 +546,35 @@ def git_state() -> tuple[str | None, bool | None]:
         return None, None
 
 
+def archive_revision() -> str | None:
+    """Return the commit that git archive wrote into source_revision.txt, if any."""
+    try:
+        tokens = SOURCE_REVISION_PATH.read_text(encoding="utf-8").split()
+    except (OSError, UnicodeDecodeError):
+        return None
+    # Outside an archive the file still holds the unexpanded placeholder.
+    if not tokens or re.fullmatch(r"[0-9a-f]{40}", tokens[0]) is None:
+        return None
+    return tokens[0]
+
+
+def source_provenance() -> tuple[str | None, bool | None, str | None]:
+    """Return the source commit, the dirty flag, and where the commit came from.
+
+    A source archive has no .git directory. Git is not asked in that case, because
+    it could answer for an unrelated repository that encloses the extracted files.
+    """
+    if (REPOSITORY_ROOT / ".git").exists():
+        commit, dirty = git_state()
+        if commit is not None and dirty is not None:
+            return commit, dirty, "git"
+    commit = archive_revision()
+    if commit is not None:
+        # An archive has no working-tree state to compare with.
+        return commit, None, "archive"
+    return None, None, None
+
+
 def resolve_git_ref(ref: str) -> str | None:
     try:
         return subprocess.run(
@@ -650,11 +681,14 @@ def relative_paths(paths: Iterable[Path]) -> list[str]:
 
 def main() -> int:
     analysis_started_at = datetime.now(timezone.utc).isoformat()
-    analysis_source_commit, analysis_source_dirty = git_state()
-    if analysis_source_commit is None or analysis_source_dirty is None:
-        print("Analysis source Git provenance could not be captured.", file=sys.stderr)
-        return 1
-    benchmark_tag_commit = resolve_git_ref(BENCHMARK_TAG)
+    analysis_source_commit, analysis_source_dirty, source_revision_origin = source_provenance()
+    if source_revision_origin is None:
+        print(
+            "Warning: the analysis source revision could not be determined. "
+            "It is recorded as null in analysis_manifest.json.",
+            file=sys.stderr,
+        )
+    benchmark_tag_commit = resolve_git_ref(BENCHMARK_TAG) if source_revision_origin == "git" else None
 
     try:
         validated = validate_final(write_reports=True)
@@ -739,6 +773,7 @@ def main() -> int:
         "analysisCompletedAt": datetime.now(timezone.utc).isoformat(),
         "analysisSourceGitCommit": analysis_source_commit,
         "analysisSourceWorkingTreeDirty": analysis_source_dirty,
+        "sourceRevisionOrigin": source_revision_origin,
         "inputExperimentIds": {
             "performance": PERFORMANCE_EXPERIMENT_ID,
             "memory": MEMORY_EXPERIMENT_ID,
