@@ -345,12 +345,13 @@ They consist of 62 JSON files (about 31 MB): 40 performance runs, 20 memory runs
 
 ### Getting the Raw Data
 
-The raw data are available in two ways:
+The raw data are available in three ways:
 
 - **`main` branch:** a clone of `main` contains the files.
 - **Release `research-artifact-v1.0`:** download the attached `final-raw-data-schema-v2.zip` and extract it into the repository root.
+- **Release `research-artifact-v1.1` (also archived on Zenodo, <https://doi.org/10.5281/zenodo.24802312>):** the source archive contains the raw data, and the analysis runs from it without Git.
 
-> **Note on v1.0:** the source snapshot tagged `research-artifact-v1.0` does not include the raw JSON files, because an ignore rule carried over from the private repository excluded them. Its `analyze_final.py` also needs the private Git history. To reproduce the analysis, use `main`. The raw data, the processed results, and the statistical calculations are the same as those used for the thesis.
+> **Note on v1.0:** the source snapshot tagged `research-artifact-v1.0` does not include the raw JSON files, because an ignore rule carried over from the private repository excluded them. Its `analyze_final.py` also needs the private Git history. To reproduce the analysis, use `main` or the v1.1 release. The raw data, the processed results, and the statistical calculations are the same as those used for the thesis.
 
 The validation script checks the files against this aggregate SHA-256, which is also reported in Appendix 1 of the thesis:
 
@@ -580,6 +581,8 @@ The public repository preserves the artefacts needed to inspect this chain even 
 Please cite the thesis as:
 
 > Li, Z. (2026) *Evaluating Spatio-Temporal Composability in Modern Plugin Architectures: A Comparative Study of Cordis and NestJS*. Bachelor's thesis, Metropolia University of Applied Sciences. Available at: <https://urn.fi/URN:NBN:fi:amk-2026102128143>
+
+Research artefact (code and data): <https://doi.org/10.5281/zenodo.24802312> (all versions; the v1.1 snapshot is <https://doi.org/10.5281/zenodo.24802313>).
 
 ---
 

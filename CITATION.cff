@@ -3,6 +3,15 @@ message: "If you use this research artefact, please cite the thesis given under 
 type: software
 title: "Research artefact for: Evaluating Spatio-Temporal Composability in Modern Plugin Architectures"
 version: "1.1"
+date-released: 2026-12-03
+doi: 10.5281/zenodo.24802312
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24802312
+    description: "Concept DOI: all versions of the research artefact"
+  - type: doi
+    value: 10.5281/zenodo.24802313
+    description: "Version DOI: research-artifact-v1.1"
 authors:
   - family-names: "Li"
     given-names: "Zongru"
